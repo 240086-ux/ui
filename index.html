@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>AeroFlow — Авиакомпания</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7fc;
+            color: #1f2a44;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.96);
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0b2b5c, #1e4a8a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #f97316;
+            background: none;
+            -webkit-background-clip: unset;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #f97316;
+        }
+
+        .btn-outline {
+            border: 1.5px solid #e2e8f0;
+            padding: 8px 20px;
+            border-radius: 40px;
+            background: white;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: #f97316;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 48px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(249,115,22,0.2);
+        }
+
+        .btn-primary:hover {
+            background: #ea580c;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Search Card */
+        .hero {
+            background: linear-gradient(105deg, #0b2b5c 0%, #1e3a6f 100%);
+            padding: 48px 0 64px;
+            border-radius: 0 0 32px 32px;
+        }
+
+        .search-card {
+            background: white;
+            border-radius: 32px;
+            padding: 28px 32px;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.25);
+            margin-top: 20px;
+        }
+
+        .trip-switch {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #eef2f6;
+            padding-bottom: 12px;
+        }
+
+        .trip-option {
+            font-weight: 600;
+            cursor: pointer;
+            color: #64748b;
+        }
+
+        .trip-option.active {
+            color: #f97316;
+            border-bottom: 2px solid #f97316;
+            padding-bottom: 12px;
+            margin-bottom: -13px;
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 16px;
+            align-items: end;
+        }
+
+        .input-group label {
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #5b6e8c;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            font-size: 15px;
+            font-family: inherit;
+            background: #fafcff;
+        }
+
+        /* Flight results */
+        .results-section {
+            margin-top: 40px;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .flex-results {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .filters {
+            flex: 1.2;
+            min-width: 220px;
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            height: fit-content;
+        }
+
+        .flights-list {
+            flex: 3;
+            min-width: 280px;
+        }
+
+        .filter-group {
+            margin-bottom: 24px;
+        }
+
+        .filter-group h4 {
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .flight-card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 16px;
+            transition: 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #edf2f7;
+        }
+
+        .flight-card:hover {
+            border-color: #f97316;
+            box-shadow: 0 12px 20px -12px rgba(0,0,0,0.1);
+        }
+
+        .flight-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .airport {
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        .time {
+            color: #2c3e66;
+            font-weight: 600;
+        }
+
+        .duration {
+            color: #6c7a91;
+            font-size: 14px;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0b2b5c;
+        }
+
+        .select-btn {
+            background: #f97316;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Seat map demo */
+        .seat-demo {
+            background: white;
+            border-radius: 32px;
+            padding: 28px;
+            margin-top: 40px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .seat-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+            max-width: 450px;
+            margin: 24px auto;
+        }
+
+        .seat {
+            background: #eef2ff;
+            text-align: center;
+            padding: 12px 6px;
+            border-radius: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .seat.available:hover {
+            background: #f97316;
+            color: white;
+        }
+
+        .seat.selected {
+            background: #0b2b5c;
+            color: white;
+        }
+
+        .seat.taken {
+            background: #cbd5e1;
+            color: #4b5563;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 32px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 800px) {
+            .search-grid {
+                grid-template-columns: 1fr;
+            }
+            .flex-results {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container header-flex">
+        <div class="logo">Aero<span>Flow</span></div>
+        <div class="nav-links">
+            <a href="#">Рейсы</a>
+            <a href="#">Бонусы</a>
+            <a href="#" class="btn-outline">Войти</a>
+        </div>
+    </div>
+</header>
+
+<div class="hero">
+    <div class="container">
+        <div class="search-card">
+            <div class="trip-switch">
+                <div class="trip-option active">Туда-обратно</div>
+                <div class="trip-option">В одну сторону</div>
+            </div>
+            <div class="search-grid">
+                <div class="input-group">
+                    <label>Откуда</label>
+                    <input type="text" value="Москва (SVO)" placeholder="Город или аэропорт">
+                </div>
+                <div class="input-group">
+                    <label>Куда</label>
+                    <input type="text" value="Санкт-Петербург (LED)" placeholder="Город">
+                </div>
+                <div class="input-group">
+                    <label>Дата туда / обратно</label>
+                    <input type="text" value="15 мая 2026 — 22 мая 2026">
+                </div>
+                <div>
+                    <button class="btn-primary" id="searchBtn">Найти билеты</button>
+                </div>
+            </div>
+            <div style="margin-top: 16px; font-size:13px; display:flex; gap:20px;">
+                <span><i class="fas fa-user"></i> 1 взрослый, 0 детей</span>
+                <span><i class="fas fa-baggage"></i> Эконом</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container results-section">
+    <div class="section-title">✈️ Рейсы на 15 мая</div>
+    <div class="flex-results">
+        <div class="filters">
+            <div class="filter-group">
+                <h4>Авиакомпании</h4>
+                <div class="filter-option"><input type="checkbox"> AeroFlow (4)</div>
+                <div class="filter-option"><input type="checkbox"> SkyBridge (3)</div>
+                <div class="filter-option"><input type="checkbox"> NorthWind (2)</div>
+            </div>
+            <div class="filter-group">
+                <h4>Время вылета</h4>
+                <div class="filter-option"><input type="radio" name="time"> Утро (06:00–12:00)</div>
+                <div class="filter-option"><input type="radio" name="time"> День (12:00–18:00)</div>
+                <div class="filter-option"><input type="radio" name="time"> Вечер (18:00–00:00)</div>
+            </div>
+            <div class="filter-group">
+                <h4>Цена</h4>
+                <div>от 3 200 ₽ до 12 500 ₽</div>
+            </div>
+        </div>
+        <div class="flights-list" id="flightsList">
+            <!-- динамические карточки через js -->
+        </div>
+    </div>
+
+    <!-- Интерактивная схема салона (демо юзабилити) -->
+    <div class="seat-demo">
+        <h3>💺 Выбор места (демо-схема A320)</h3>
+        <p style="margin-bottom: 12px;">Зеленые — доступны, оранжевое — ваше, серые — заняты.</p>
+        <div class="seat-grid" id="seatGrid"></div>
+        <div id="selectedSeatMsg" style="margin-top: 16px; font-weight: 500;"></div>
+        <button class="btn-primary" style="margin-top: 20px; background:#0b2b5c;" id="confirmSeat">Подтвердить место</button>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>© 2026 AeroFlow — современная авиационная информационная система.</p>
+        <p style="font-size: 13px; margin-top: 8px;">Принципы юзабилити: предсказуемость, обратная связь, эргономичность.</p>
+    </div>
+</footer>
+
+<script>
+    // Данные рейсов
+    const flights = [
+        { airline: "AeroFlow", depart: "07:30", arrive: "08:55", duration: "1ч 25м", price: 4250, from: "SVO", to: "LED" },
+        { airline: "SkyBridge", depart: "10:15", arrive: "11:40", duration: "1ч 25м", price: 3980, from: "SVO", to: "LED" },
+        { airline: "NorthWind", depart: "13:20", arrive: "14:45", duration: "1ч 25м", price: 5150, from: "SVO", to: "LED" },
+        { airline: "AeroFlow", depart: "18:45", arrive: "20:10", duration: "1ч 25м", price: 4890, from: "SVO", to: "LED" },
+    ];
+
+    function renderFlights() {
+        const container = document.getElementById('flightsList');
+        if (!container) return;
+        container.innerHTML = flights.map(flight => `
+            <div class="flight-card">
+                <div class="flight-main">
+                    <div>
+                        <div><span class="airport">${flight.depart}</span> → <span class="airport">${flight.arrive}</span></div>
+                        <div class="time">${flight.depart} → ${flight.arrive} &nbsp;|&nbsp; <span class="duration">${flight.duration}</span></div>
+                        <div style="font-size:13px; margin-top:6px;">✈️ ${flight.airline}</div>
+                    </div>
+                    <div>
+                        <div class="price">${flight.price.toLocaleString()} ₽</div>
+                        <button class="select-btn" onclick="alert('Вы выбрали рейс ${flight.depart} → ${flight.arrive}. Далее — оплата.')">Выбрать</button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Генерация схемы мест (6x5)
+    const rows = 5;
+    const cols = 6;
+    let selectedSeat = null;
+
+    function generateSeatMap() {
+        const grid = document.getElementById('seatGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        for (let i = 0; i < rows; i++) {
+            for (let j = 0; j < cols; j++) {
+                const seatId = `${String.fromCharCode(65+i)}${j+1}`;
+                let status = 'available';
+                // Имитация занятых мест: например 2A, 4C, 1F
+                const takenSeats = ['A3', 'C4', 'D2', 'B5'];
+                if (takenSeats.includes(seatId)) status = 'taken';
+                const seatDiv = document.createElement('div');
+                seatDiv.className = `seat ${status}`;
+                seatDiv.textContent = seatId;
+                if (status === 'available') {
+                    seatDiv.addEventListener('click', () => {
+                        // удаляем подсветку у предыдущего
+                        document.querySelectorAll('.seat.selected').forEach(s => s.classList.remove('selected'));
+                        seatDiv.classList.add('selected');
+                        selectedSeat = seatId;
+                        document.getElementById('selectedSeatMsg').innerHTML = `✅ Выбрано место ${selectedSeat} (окно/проход). Можно продолжить.`;
+                    });
+                } else if (status === 'taken') {
+                    seatDiv.style.opacity = '0.5';
+                    seatDiv.style.cursor = 'default';
+                }
+                grid.appendChild(seatDiv);
+            }
+        }
+    }
+
+    document.getElementById('confirmSeat')?.addEventListener('click', () => {
+        if(selectedSeat) {
+            alert(`Место ${selectedSeat} зарезервировано за вами. Переходите к оплате.`);
+        } else {
+            alert('Пожалуйста, выберите свободное место на схеме салона.');
+        }
+    });
+
+    document.getElementById('searchBtn')?.addEventListener('click', () => {
+        alert('Поиск рейсов (симуляция). В реальной АИС фильтрация по датам и городам.');
+        renderFlights();
+    });
+
+    renderFlights();
+    generateSeatMap();
+</script>
+</body>
+</html>
